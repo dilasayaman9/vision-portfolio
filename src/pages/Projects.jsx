@@ -1,7 +1,9 @@
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
 import PageMeta from '../components/PageMeta.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
+import UniversityProjects from '../components/UniversityProjects.jsx';
 import { projects } from '../data/siteData.js';
 
 const tabs = [
@@ -9,16 +11,22 @@ const tabs = [
   { id: 'university', label: 'University Projects' },
 ];
 
-const universityCategories = [
-  'Web Design & Development',
-  'Graphic & Visual Design',
-  'Data & Spreadsheets',
-  'Writing & Communication',
-];
-
 export default function Projects() {
-  const [activeTab, setActiveTab] = useState(0);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = searchParams.get('tab') === 'university' ? 1 : 0;
   const tabButtons = useRef([]);
+
+  function selectTab(index) {
+    if (index === activeTab) return;
+
+    const nextParams = new URLSearchParams(searchParams);
+    if (tabs[index].id === 'university') {
+      nextParams.set('tab', 'university');
+    } else {
+      nextParams.delete('tab');
+    }
+    setSearchParams(nextParams, { replace: true });
+  }
 
   function handleTabKey(event, index) {
     const lastTab = tabs.length - 1;
@@ -32,7 +40,7 @@ export default function Projects() {
     if (destination === undefined) return;
 
     event.preventDefault();
-    setActiveTab(destination);
+    selectTab(destination);
     tabButtons.current[destination].focus();
   }
 
@@ -58,7 +66,7 @@ export default function Projects() {
                 aria-controls={`${id}-panel`}
                 aria-selected={activeTab === index}
                 tabIndex={activeTab === index ? 0 : -1}
-                onClick={() => setActiveTab(index)}
+                onClick={() => selectTab(index)}
                 onKeyDown={(event) => handleTabKey(event, index)}
               >
                 {label}
@@ -87,12 +95,7 @@ export default function Projects() {
             tabIndex={0}
             hidden={activeTab !== 1}
           >
-            <div className="university-projects">
-              <p>Selected university projects will be added soon.</p>
-              <ul className="university-categories">
-                {universityCategories.map((category) => <li key={category}>{category}</li>)}
-              </ul>
-            </div>
+            {activeTab === 1 ? <UniversityProjects /> : null}
           </div>
         </div>
       </section>

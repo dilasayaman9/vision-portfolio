@@ -1,13 +1,16 @@
 import { ExternalLink } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import ProjectImage from '../components/ProjectImage.jsx';
 import PageHero from '../components/PageHero.jsx';
 import PageMeta from '../components/PageMeta.jsx';
 import { projects } from '../data/siteData.js';
+import { universityCaseStudies } from '../data/universityProjects.js';
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const project = projects.find((item) => item.slug === slug);
+  const { state } = useLocation();
+  const universityProject = universityCaseStudies.find((item) => item.slug === slug);
+  const project = universityProject ?? projects.find((item) => item.slug === slug);
 
   if (!project) {
     return (
@@ -23,20 +26,22 @@ export default function ProjectDetail() {
     ['Team', project.team],
     ['Tools', project.tools],
   ];
+  const title = project.fullTitle ?? project.title;
+  const workPage = universityProject || state?.fromUniversity ? '/projects?tab=university' : '/projects';
 
   return (
     <>
       <PageMeta
-        title={`${project.fullTitle} | Dilasa Yaman`}
-        description={`${project.fullTitle} case study by Dilasa Yaman.`}
+        title={`${title} | Dilasa Yaman`}
+        description={`${title} case study by Dilasa Yaman.`}
       />
-      <PageHero eyebrow={project.context ?? project.category} title={project.fullTitle} variant="project">
+      <PageHero eyebrow={project.context ?? project.category} title={title} variant="project">
         <p>{project.intro ?? project.description}</p>
       </PageHero>
 
       <section className="section section-cream case-study-section">
         <div className="container">
-          <Link className="text-link case-back-link" to="/projects">← Back to Work</Link>
+          <Link className="text-link case-back-link" to={workPage}>← Back to Work</Link>
           <div className="project-detail-layout">
             <aside className="case-meta" aria-label="Project details">
               <dl>
@@ -47,7 +52,7 @@ export default function ProjectDetail() {
                   </div>
                 ))}
               </dl>
-              <div className="case-links">
+              {project.links?.length ? <div className="case-links">
                 {project.links.map((link, index) => {
                   const noteId = link.note ? `project-link-note-${index}` : undefined;
                   return (
@@ -60,7 +65,7 @@ export default function ProjectDetail() {
                     </div>
                   );
                 })}
-              </div>
+              </div> : null}
             </aside>
             <div className="case-content">
               {project.sections ? project.sections.map((section) => (

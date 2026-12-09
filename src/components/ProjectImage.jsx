@@ -1,8 +1,8 @@
-export default function ProjectImage({ project, variant = 'card' }) {
+export default function ProjectImage({ project, variant = 'card', showCaption = true, loading }) {
   const { image, imageAlt, imageCaption, imageSize = [], fullImageLabel } = project;
   const [width, height] = imageSize;
   const screenshot = (
-    <img src={image} alt={imageAlt} width={width} height={height} loading={fullImageLabel ? 'lazy' : undefined} />
+    <img src={image} alt={imageAlt} width={width} height={height} loading={loading ?? (fullImageLabel ? 'lazy' : undefined)} />
   );
 
   return (
@@ -12,7 +12,7 @@ export default function ProjectImage({ project, variant = 'card' }) {
           {screenshot}
         </a>
       ) : screenshot}
-      <figcaption>{imageCaption ?? `${project.title} screenshot`}</figcaption>
+      {showCaption ? <figcaption>{imageCaption ?? `${project.title} screenshot`}</figcaption> : null}
     </figure>
   );
 }

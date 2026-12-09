@@ -588,23 +588,107 @@ p {
 
 .university-projects {
   display: grid;
-  gap: var(--space-lg);
+  gap: clamp(2.75rem, 6vw, 5.5rem);
 }
 
 .university-categories {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--space-md);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
 }
 
-.university-categories li {
-  padding: var(--space-md);
+.university-categories a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  border: var(--border-thin);
+  border-radius: var(--radius-pill);
+  background: var(--color-cream-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition);
+}
+
+.university-categories a:hover {
+  background: var(--color-blush);
+}
+
+.university-group {
+  scroll-margin-top: calc(var(--header-height) + var(--space-md));
+}
+
+.university-group h2 {
+  max-width: 22ch;
+  font-size: clamp(2rem, 4.2vw, 3.65rem);
+}
+
+.university-note {
+  margin-top: var(--space-sm);
+  color: var(--color-muted);
+}
+
+.university-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: var(--space-lg);
+}
+
+.university-card {
+  display: flex;
+  flex-direction: column;
   border: var(--border-thin);
   border-radius: var(--radius-sm);
   background: var(--color-cream-soft);
+}
+
+.university-card .image-frame img {
+  height: auto;
+  border: 0;
+  border-bottom: var(--border-thin);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.university-card .image-frame-coursework-contained img {
+  object-fit: contain;
+  object-position: center;
+  background: var(--color-cream);
+}
+
+.university-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: clamp(1rem, 3vw, 1.75rem);
+}
+
+.university-card-body .eyebrow {
+  margin: 0;
+}
+
+.university-card-body > p:not(.eyebrow) {
+  color: var(--color-muted);
+}
+
+.university-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-lg);
+  margin-top: auto;
+}
+
+.university-card-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+
+.university-card-links svg {
+  flex-shrink: 0;
 }
 
 .project-card {
@@ -1207,6 +1291,10 @@ textarea {
 }
 
 @media (max-width: 560px) {
+  .university-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .page-hero-project .page-hero-content {
     grid-template-columns: minmax(0, 1fr);
   }

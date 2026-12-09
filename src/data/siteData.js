@@ -110,24 +110,24 @@ export const projects = [
     showOnWork: false,
     title: 'Buffalo River Getaway',
     fullTitle: 'Buffalo River Getaway',
-    dates: 'Earlier individual project',
-    role: 'Designer and Developer',
+    role: 'Lead Designer',
+    context: 'University Team Project',
     category: 'Travel UX, visual design, front-end development',
     image: buffaloRiverScreenshot,
     imageAlt: 'Buffalo River Getaway website homepage',
     description:
-      'An earlier individual project exploring travel and lodging content, visual identity, destination information, and responsive presentation.',
+      'A team-built website for cabin and canoe rentals. I led the visual design, creating the logo, color palette, and wireframes.',
     overview:
-      'Buffalo River Getaway is an earlier individual portfolio project focused on travel and lodging user experience. I use it as an honest example of my growth as a designer and developer.',
+      'Our team built a website that brings together cabin rentals, canoe and shuttle pricing, directions, and river conditions for visitors planning a trip.',
     goals: [
       'Create a welcoming travel website experience around destination and lodging information.',
       'Practice visual design, branding decisions, and page organization.',
       'Build confidence connecting design choices with front-end implementation.',
     ],
     process: [
-      'Organized destination information around what a visitor would want to know first.',
-      'Designed a warm visual direction that fit the travel subject matter.',
-      'Built the pages as an individual project while strengthening layout and responsive skills.',
+      'Designed the logo and chose a color palette inspired by the Buffalo River.',
+      'Created wireframes to plan the page hierarchy and make rental information easy to find.',
+      'Collaborated with my teammates as we turned the designs into a responsive site.',
     ],
     challenges: [
       {

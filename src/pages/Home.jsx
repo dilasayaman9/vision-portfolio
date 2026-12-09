@@ -67,7 +67,7 @@ export default function Home() {
       <section className="section section-blush">
         <div className="container">
           <SectionHeading eyebrow="Featured Projects" title="Selected work and case studies">
-            Three projects showing WordPress development, UI/UX leadership, responsive interfaces, and earlier individual work.
+            Three projects showing WordPress development, UI/UX leadership, and responsive web design.
           </SectionHeading>
           <div className="featured-projects">
             {projects.filter((project) => project.showOnHome !== false).map((project, index) => (

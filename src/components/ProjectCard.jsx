@@ -14,10 +14,12 @@ export default function ProjectCard({ project, featured = false, headingLevel: H
             <dt>Role</dt>
             <dd>{project.role}</dd>
           </div>
-          <div>
-            <dt>Dates</dt>
-            <dd>{project.dates}</dd>
-          </div>
+          {project.dates ? (
+            <div>
+              <dt>Dates</dt>
+              <dd>{project.dates}</dd>
+            </div>
+          ) : null}
         </dl>
         <Link className="text-link" to={`/projects/${project.slug}`} aria-label={`View Project – ${project.title}`}>
           View Project
