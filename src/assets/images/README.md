@@ -1,7 +1,5 @@
-# Homepage Story Image
+# Portfolio Portrait
 
-The homepage story portrait is stored here:
+The Home and About pages use `src/assets/images/dilasa-portrait.webp`.
 
-`src/assets/images/dilasa-portrait.jpg`
-
-The `src/pages/Home.jsx` story section imports this image directly. Keep this filename if you replace the photo later so the import continues to work.
+Both pages display the portrait in a 4:5 frame aligned to the top of the image.

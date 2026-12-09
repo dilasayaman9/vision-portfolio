@@ -1,7 +1,7 @@
 import PageHero from '../components/PageHero.jsx';
 import PageMeta from '../components/PageMeta.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
-import dilasaPortrait from '../assets/images/dilasa-portrait.jpg';
+import dilasaPortrait from '../assets/images/dilasa-portrait.webp';
 import { values } from '../data/siteData.js';
 
 export default function About() {
@@ -25,7 +25,7 @@ export default function About() {
             <img
               className="about-story-image"
               src={dilasaPortrait}
-              alt="Dilasa Yaman"
+              alt="Portrait of Dilasa Yaman"
             />
           </figure>
           <div className="about-story-content">

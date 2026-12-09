@@ -4,7 +4,7 @@ import PageMeta from '../components/PageMeta.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import SkillGroups from '../components/SkillGroups.jsx';
-import dilasaPortrait from '../assets/images/dilasa-portrait.jpg';
+import dilasaPortrait from '../assets/images/dilasa-portrait.webp';
 import { experience, projects, services } from '../data/siteData.js';
 
 export default function Home() {
@@ -31,7 +31,7 @@ export default function Home() {
             <img
               className="story-image"
               src={dilasaPortrait}
-              alt="Dilasa Yaman standing inside a modern art museum"
+              alt="Portrait of Dilasa Yaman"
             />
           </div>
           <div className="story-content">

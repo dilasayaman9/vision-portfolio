@@ -434,11 +434,12 @@ p {
   justify-self: center;
 }
 
-.about-story-image {
+.about-story-image,
+.story-image {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: 50% center;
+  object-position: 50% top;
   border: var(--border-thin);
   border-radius: var(--radius-sm);
   background: var(--color-blush);
@@ -459,16 +460,6 @@ p {
 
 .story-image-wrap {
   width: 100%;
-}
-
-.story-image {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% center;
-  border: var(--border-thin);
-  border-radius: var(--radius-sm);
-  background: var(--color-blush);
 }
 
 .story-content {
